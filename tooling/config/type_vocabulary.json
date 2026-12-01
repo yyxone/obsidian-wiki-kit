@@ -1,0 +1,67 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "created": "2026-06-10",
+    "source": "Wiki 全系统 review P0-1（研究笔记 _research_wiki_system_review_20260610.md）",
+    "principle": "vault 宪法 'No complex type systems'——词表只做归一不做细分。新增 canonical 需 Owner 同意。",
+    "consumers": [
+      "wiki_write_gate.py（值校验 REJECT）",
+      "wiki_lint.py frontmatter_schema（值校验 WARN）",
+      "obsidian-wiki skill ingest（新页选 type）"
+    ]
+  },
+  "canonical": {
+    "wiki-building": "楼盘页（地址/楼盘名命名，慢变量档案）",
+    "wiki-area": "行政区域页（A- 前缀）",
+    "wiki-topic": "知识话题页（T-/G- 等，最大桶）",
+    "wiki-workflow": "工作流/SOP 页（W- 及 SOP 类）",
+    "wiki-faq": "客户 FAQ 页（FAQ- 前缀）",
+    "wiki-team": "团队页（TEAM- 前缀：管理/会议/带教）",
+    "wiki-regulation": "法规页（R- 前缀）",
+    "wiki-entity": "实体页（公司/管理公司/平台/工具/设备）",
+    "wiki-persona": "Owner persona 卷（Owner- 前缀画像/风格/规则）",
+    "wiki-ganhuo": "干货详解长文（讲座/培训完整笔记）",
+    "wiki-auto-ingest": "(deprecated as type 2026-07-06——按内容选真实类别，provenance 用 ingested_via 字段；此项仅为存量兼容保留)",
+    "wiki-bridge": "journal 主题档案桥接页（索引 personal/ 时间流）",
+    "wiki-journal-index": "journal 时间流索引页（J- 前缀）",
+    "wiki-meta": "导航/系统页（index*/log*/资料库）",
+    "wiki-backlog": "工作清单页（_index_* 待办，必须带 status/expiry lifecycle）",
+    "wiki-proposal": "提案页（status/created/scope 必填）"
+  },
+  "synonyms": {
+    "building": "wiki-building",
+    "wiki-building-stub": "wiki-building",
+    "topic": "wiki-topic",
+    "knowledge": "wiki-topic",
+    "wiki-knowledge": "wiki-topic",
+    "wiki-method": "wiki-topic",
+    "wiki-framework": "wiki-topic",
+    "wiki-guide": "wiki-topic",
+    "wiki-place": "wiki-topic",
+    "W": "wiki-workflow",
+    "sop": "wiki-workflow",
+    "wiki": "wiki-workflow",
+    "wiki-工作SOP": "wiki-workflow",
+    "wiki-playbook": "wiki-workflow",
+    "faq": "wiki-faq",
+    "team": "wiki-team",
+    "wiki-team-sop": "wiki-team",
+    "wiki-meeting": "wiki-team",
+    "wiki-法规": "wiki-regulation",
+    "wiki-company": "wiki-entity",
+    "wiki-management-company": "wiki-entity",
+    "wiki-gear": "wiki-entity",
+    "wiki-platform": "wiki-entity",
+    "persona-layer": "wiki-persona",
+    "personal-profile": "wiki-persona",
+    "wiki-profile": "wiki-persona",
+    "ganhuo-detail": "wiki-ganhuo",
+    "wiki-干货详解": "wiki-ganhuo"
+  },
+  "page_overrides": {
+    "index.md": "wiki-meta",
+    "index-work.md": "wiki-meta",
+    "index-life.md": "wiki-meta",
+    "log.md": "wiki-meta"
+  }
+}

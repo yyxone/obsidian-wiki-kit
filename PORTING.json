@@ -1,0 +1,35 @@
+{
+  "format": "wiki-kit-port-v1",
+  "edition": "independent-owner",
+  "components": [
+    {
+      "component": "wiki_write_integrity.py",
+      "upstream_sha256": "159938ba695fa86924c9c77ca49edf03f8f6627f27f08e94f0a613e4987ca4a4",
+      "ported_sha256": "9813b2d2ea422f84a08ef55dcd762e338e02a477e6ac15cd687aeb0b61eafd73"
+    },
+    {
+      "component": "wiki_write_gate.py",
+      "upstream_sha256": "6700414621c85411139065b43cc26aae0c3f96cc109764c48a8f8b766e5df660",
+      "ported_sha256": "eb2e1e54358c4b33b82be3d1da1ad2c6e387659326621b1791b1bfcf3cb3c435"
+    },
+    {
+      "component": "wiki_lint.py",
+      "upstream_sha256": "28fa16f81ac3c6534f39de54e6c74f2974589e85b2e3dc522d96b56a62161df6",
+      "ported_sha256": "f13de03b111a7a2e9f65aea5bc74db0f50b6edcc176eba1bdcbe739ccfe9aea9"
+    },
+    {
+      "component": "wiki_client_verify.py",
+      "upstream_sha256": "c7fc98a0475f317d7da3cc3d346ce427032d872b871025d65a4986a0f907b367",
+      "ported_sha256": "9a8b43c2e22e51e745002e1654bed62716f7df717f78d5ffe30eb5319905357c"
+    }
+  ],
+  "adaptations": [
+    "Root paths resolved from recipient configuration, no source-owner paths.",
+    "Existing atomic writer, lock, double CAS, gate, rollback and outcome semantics retained.",
+    "Optional building database is excluded unless explicitly configured; missing configured database blocks.",
+    "Personal journal mutation disabled; only flat wiki Markdown targets accepted.",
+    "Source-owner persona identifiers replaced with neutral Owner identifiers.",
+    "Derived lint reports and history routed under artifacts.",
+    "No source notes, databases, accounts, credentials or existing Git metadata exported."
+  ]
+}
