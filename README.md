@@ -1,40 +1,37 @@
 # Obsidian Wiki Kit
 
-[中文说明](README.zh-CN.md) · [Installation](INSTALL.md)
+[简体中文](README.zh-CN.md)
 
-Give a coding agent a Markdown vault it can update without losing someone else's edits. Each proposed page carries its original file hash. When a person edits a page after the plan was prepared, the entire batch is rejected, including the proposed index and log changes.
+Obsidian Wiki Kit is a Codex skill and a set of local tools for turning research material into an Obsidian wiki. Drop a paper excerpt, a reading note, or an experiment log into a folder and tell Codex what you want to keep. It writes a Markdown note with a date and a reference to the original. When you ask about the result later, you can open the source and check it yourself.
 
-## Try a conflict in a disposable vault
+## From experiment log to a note you can find again
 
-With Python 3.11+ and PyYAML installed, run these commands from the repository root. Install the dependency into an environment outside this directory so the file manifest can be checked.
+Suppose `raw/summary-test.md` says, “In a trial of ten articles, eight summaries written with prompt B kept the original citations.” In a vault with the kit installed, you could ask Codex to file it.
 
-~~~sh
+> Add this experiment to my work wiki. Keep the sample size and link to the source. Record the result as an observation from this trial.
+
+The original stays in `raw/summary-test.md`. The result goes on a page in `wiki/`, the work index links to the page, and `log.md` records the addition. Weeks later, asking “How well did prompt B preserve citations?” leads back to the **8 out of 10** result and the note it came from. This example uses fictional data.
+
+You can keep editing in Obsidian while Codex prepares an update. If you change the index before Codex writes the batch, the kit stops and preserves your edit.
+
+## Try it in a fresh vault
+
+In Windows PowerShell or a macOS terminal, choose a new folder named `MyWiki` under your home directory for this example. Activate a Python 3.11+ virtual environment located outside the source directory. Clone the repository below, or extract the installer from [Releases](https://github.com/yyxone/obsidian-wiki-kit/releases) and start with the third command in the extracted folder.
+
+```sh
+git clone https://github.com/yyxone/obsidian-wiki-kit.git
+cd obsidian-wiki-kit
 python -m pip install -r requirements.txt
-python -B install.py --verify
-python -B -m unittest discover -s tests -p test_kit.py -k stale_base -v
-~~~
+python -B install.py --vault "$HOME/MyWiki"
+```
 
-The test creates a temporary vault, edits the index between planning and applying, and checks that the proposed page and log update are both withheld. To exercise intake, search and update in that same style, replace the test filter with `-k end_to_end`.
+The last command previews the vault and skill files the installer plans to create. Once the locations look right, install the kit and check the vault.
 
-An independent-user, Windows/macOS knowledge workflow for Codex and Obsidian.
-It provides retrieval, source intake, work/life indexes, evidence/date tracking,
-whole-page write gates, lock and base-hash concurrency protection, transactional
-batch writes with verified rollback, lint and client-output checks.
+```sh
+python -B install.py --vault "$HOME/MyWiki" --apply
+python -B "$HOME/MyWiki/.wiki-kit/scripts/wiki_kit.py" doctor
+```
 
-The writer and detectors are ported from maintained private Vault tooling.
-`PORTING.json` records the exact component hashes and adaptations. This is a
-standalone edition with optional building-database checks, not a copy of an
-existing user's Vault, profile, accounts, content, synchronization or schedules.
+Look for `"status": "ready"`. In Obsidian, choose **Open folder as vault** and select `MyWiki`. Put a Markdown source in `MyWiki/raw/`, start a new Codex session in `MyWiki`, and ask it to file the source in your wiki. You can also read and edit the resulting notes in a text editor.
 
-Requirements: Python 3.11 or later and PyYAML 6.0.3. Obsidian is the optional
-visual reader; the CLI can read and write a Vault without launching the app.
-No GitHub account, API key or language-model API connection is required by the
-kit. The receiving Codex application uses its own normal login.
-
-Read `INSTALL.md` and `README.zh-CN.md`. Verify the archive SHA-256 before
-extraction, then run `python install.py --verify`. Run the test suite with
-`python -B -m unittest discover -s tests -v` in an isolated Python environment.
-
-Source installation, recipient runtime, fresh-session discovery, authentication,
-backup and synchronization are separate acceptance states. Local tests cannot
-establish that the recipient computer has completed installation.
+The installer places the skill in `~/.agents/skills/obsidian-wiki-kit/` for the current user. For alternative locations, conflicts with an existing skill, and platform-specific environment commands, see the [installation guide (Chinese)](INSTALL.md). If a note fails to import, a fictional source and the error message make a useful [issue](https://github.com/yyxone/obsidian-wiki-kit/issues). [MIT license](LICENSE).
